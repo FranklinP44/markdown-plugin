@@ -2,7 +2,12 @@
 
 /* Markdown content styling */
 .markdown-content {
-  line-height: 1.6;
+  line-height: 1.5;
+}
+
+/* Remove extra space before the very first element (e.g., top-level H1) */
+.markdown-content > :first-child {
+  margin-top: 0;
 }
 
 /* Ensure text alignment works properly with markdown elements */
@@ -18,21 +23,19 @@
 .markdown-content h4,
 .markdown-content h5,
 .markdown-content h6 {
-  margin-top: 1.5rem;
-  margin-bottom: 0.75rem;
+  margin-top: 1.1rem; /* tighter top padding above headings */
+  margin-bottom: 0.6rem; /* slightly tighter below headings */
   font-weight: 600;
 }
 
 .markdown-content h1 {
   font-size: 2rem;
-  border-bottom: 2px solid currentColor;
-  padding-bottom: 0.5rem;
+  /* Removed underline for cleaner top-level headings */
 }
 
 .markdown-content h2 {
   font-size: 1.5rem;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 0.25rem;
+  /* Removed underline for second-level headings */
 }
 
 .markdown-content h3 {
@@ -40,17 +43,24 @@
 }
 
 .markdown-content p {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .markdown-content ul,
 .markdown-content ol {
-  margin-bottom: 1rem;
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
   padding-left: 1.5rem;
 }
 
 .markdown-content li {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.05rem;
+}
+
+/* Tighter spacing between list items nested within lists */
+.markdown-content ul li + li,
+.markdown-content ol li + li {
+  margin-top: 0.05rem;
 }
 
 .markdown-content blockquote {
@@ -80,6 +90,47 @@
 .markdown-content pre code {
   background-color: transparent;
   padding: 0;
+}
+
+/* Horizontal rules (---) - make more visible and consistent */
+.markdown-content hr {
+  border: 0;
+  border-top: 2px solid currentColor;
+  opacity: 0.55; /* increase if you want stronger rules */
+  margin: 0.75rem 0; /* slightly tighter above/below rules */
+}
+
+/* Reduce space from rule to next heading */
+.markdown-content hr + h1,
+.markdown-content hr + h2,
+.markdown-content hr + h3,
+.markdown-content hr + h4,
+.markdown-content hr + h5,
+.markdown-content hr + h6 {
+  margin-top: 0.6rem;
+}
+
+/* Reduce space from headings to the first list */
+.markdown-content h1 + ul,
+.markdown-content h1 + ol,
+.markdown-content h2 + ul,
+.markdown-content h2 + ol,
+.markdown-content h3 + ul,
+.markdown-content h3 + ol,
+.markdown-content h4 + ul,
+.markdown-content h4 + ol,
+.markdown-content h5 + ul,
+.markdown-content h5 + ol,
+.markdown-content h6 + ul,
+.markdown-content h6 + ol {
+  margin-top: 0.35rem;
+}
+
+/* Nested list spacing: keep top spacing tight and consistent */
+.markdown-content li > ul,
+.markdown-content li > ol {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
 }
 
 .markdown-content a {

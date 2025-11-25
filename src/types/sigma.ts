@@ -16,6 +16,11 @@ export interface PluginSettings {
   contentWidth: 'full' | 'narrow' | 'medium' | 'wide';
   editorViewMode?: 'split' | 'editor' | 'preview';
   fontFamily?: string;
+  /**
+   * Base font size scale applied to markdown container (em units).
+   * 1 = default, <1 smaller, >1 larger
+   */
+  fontSizeScale?: number;
 }
 
 // Sigma client interface (based on @sigmacomputing/plugin)

@@ -27,7 +27,8 @@ export const DEFAULT_SETTINGS: PluginSettings = {
   blockAlignment: 'left',
   contentWidth: 'full',
   editorViewMode: 'split',
-  fontFamily: AVAILABLE_FONTS[0].value
+  fontFamily: AVAILABLE_FONTS[0].value,
+  fontSizeScale: 1
 };
 
 interface SettingsProps {
@@ -107,6 +108,10 @@ const Settings: React.FC<SettingsProps> = ({
 
   const handleFontFamilyChange = (e: React.ChangeEvent<HTMLSelectElement>): void => {
     setTempSettings((prev: PluginSettings) => ({ ...prev, fontFamily: e.target.value }));
+  };
+
+  const handleFontSizeScaleChange = (e: React.ChangeEvent<HTMLSelectElement>): void => {
+    setTempSettings((prev: PluginSettings) => ({ ...prev, fontSizeScale: parseFloat(e.target.value) }));
   };
 
   return (
@@ -255,6 +260,22 @@ const Settings: React.FC<SettingsProps> = ({
             </select>
             <p className="text-sm text-muted-foreground">Choose the font family for the content</p>
           </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="fontSizeScale">Font Size</Label>
+          <select
+            id="fontSizeScale"
+            value={String(tempSettings.fontSizeScale ?? 1)}
+            onChange={handleFontSizeScaleChange}
+            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <option value="0.9">Small</option>
+            <option value="1">Medium</option>
+            <option value="1.1">Large</option>
+            <option value="1.2">X-Large</option>
+          </select>
+          <p className="text-sm text-muted-foreground">Scale overall markdown font size</p>
+        </div>
         </div>
 
         <DialogFooter className="flex gap-2">
